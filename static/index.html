@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100d17">
+  <title>Miguel IA Lucky Jet</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100d17'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' font-family='Georgia' font-size='27' font-weight='700' fill='%23d9b765'%3EML%3C/text%3E%3C/svg%3E">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#100d17;--surface:#191522;--surface-2:#211b2b;--surface-3:#292236;--violet:#a88bd8;--violet-soft:#d2c0f0;--gold:#d9b765;--gold-deep:#8c6d34;--text:#f5f0fa;--muted:#a9a1b5;--line:#3b3348;--green:#8dc4a8;--red:#db8d91;--radius:20px;--shadow:0 18px 50px #07050c70}
+    *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% -22%,#49325d 0%,#21182d 25%,var(--bg) 66%);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 0 calc(98px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+    button,input,select{font:inherit}button{color:inherit}.shell{width:min(100%,560px);margin:auto;padding:0 18px}.masthead{padding:calc(20px + env(safe-area-inset-top)) 0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brandmark{display:flex;align-items:center;gap:11px}.mark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#4b3563,#211a2e);border:1px solid #725c8f;color:var(--gold);font:700 15px/1 Georgia,serif;box-shadow:inset 0 1px #ffffff20}.brand-title{font-size:14px;line-height:1.2;letter-spacing:.055em;font-weight:750}.brand-subtitle{font-size:9px;letter-spacing:.17em;color:var(--muted);margin-top:4px}.live-pill{border:1px solid #63533b;border-radius:999px;padding:6px 9px;color:var(--gold);font-size:10px;letter-spacing:.08em;white-space:nowrap}.live-dot{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:100%;margin:0 6px 1px 0}
+    .screen{display:none;animation:arrive .28s ease both}.screen.active{display:block}@keyframes arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.18em;font-weight:750;text-transform:uppercase;margin:0 0 9px}.screen-head{margin:9px 0 19px}.screen-head h2{font-size:27px;letter-spacing:-.04em;line-height:1.12;margin:0;font-weight:690}.screen-head p{margin:8px 0 0;color:var(--muted);font-size:13px}
+    .panel{background:linear-gradient(155deg,#211b2bd9,#181420f2);border:1px solid #3d344a;border-radius:var(--radius);padding:17px;margin:13px 0;box-shadow:var(--shadow)}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.panel-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet-soft);font-weight:700}.overline{color:var(--muted);font-size:10px}.hero-panel{position:relative;overflow:hidden;padding:22px 19px 18px;border-color:#614c7a;background:linear-gradient(135deg,#352646,#20192b 68%,#261f2d)}.hero-panel:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #d9b76526;border-radius:50%;right:-90px;top:-91px;box-shadow:0 0 0 18px #d9b76508,0 0 0 38px #d9b76506;pointer-events:none}.hero-panel h2{font-size:29px;line-height:1.07;letter-spacing:-.05em;margin:0;max-width:330px}.hero-panel p{color:#c5b9d1;font-size:13px;margin:11px 0 0;max-width:300px}.hero-kicker{color:var(--gold);font-size:10px;letter-spacing:.17em;text-transform:uppercase;margin-bottom:11px}
+    .mode-list{display:grid;gap:10px}.mode-button{appearance:none;width:100%;position:relative;text-align:left;padding:14px 15px;border:1px solid #494052;border-radius:16px;background:linear-gradient(110deg,#282232,#201b29);cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease;display:flex;align-items:center;justify-content:space-between;gap:12px}.mode-button:hover{border-color:var(--gold-deep);transform:translateY(-1px)}.mode-button:active{transform:scale(.99)}.mode-button.primary{background:linear-gradient(110deg,#45352a,#2c2530);border-color:#8c7244}.mode-name{font-weight:700;font-size:15px}.mode-range{font-size:11px;color:var(--gold);letter-spacing:.07em;margin-top:3px}.mode-arrow{display:grid;place-items:center;width:31px;height:31px;border:1px solid #51455c;color:var(--violet-soft);border-radius:11px;font-size:17px}.mode-note{font-size:11px;color:var(--muted);margin:12px 1px 0}.signal-bar{display:flex;align-items:center;justify-content:space-between;padding:13px 1px 2px;border-top:1px solid #3a3145;margin-top:16px;color:var(--muted);font-size:11px}.signal-bar b{font-weight:600;color:var(--text)}
+    .btn{appearance:none;border:1px solid #50455e;background:#292333;color:var(--text);border-radius:12px;padding:11px 13px;font-weight:650;font-size:12px;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}.btn:hover{border-color:var(--violet);background:#30283b}.btn:active{transform:scale(.98)}.btn.gold{background:linear-gradient(120deg,#5b4728,#342a20);border-color:#947744;color:#f2dfb1}.btn.subtle{background:#211d29}.btn.danger{border-color:#694449;color:#e7afb1}.btn:disabled{opacity:.55;cursor:wait;transform:none}.full{width:100%}.inline-actions{display:flex;gap:8px;flex-wrap:wrap}.inline-actions .btn{flex:1;min-width:110px}
+    .notice{font-size:12px;color:var(--muted);padding:11px 12px;background:#211c28;border:1px solid #383141;border-radius:12px;margin:12px 0}.notice.error{color:#f0babb;border-color:#68464a;background:#2a1c24}.notice.success{color:#c0e0cc;border-color:#3d604d;background:#1a2923}.loading-line{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}.skeleton{height:11px;border-radius:7px;background:linear-gradient(90deg,#292333,#40364d,#292333);background-size:200% 100%;animation:shimmer 1.4s ease infinite}@keyframes shimmer{to{background-position:-200% 0}}.skeleton-block{height:82px;margin:10px 0;border-radius:13px;background:linear-gradient(90deg,#211c29,#30283a,#211c29);background-size:200% 100%;animation:shimmer 1.4s ease infinite}
+    .prediction-view{margin-top:13px}.prediction-intro{padding:14px;border-radius:15px;background:#211c29;border:1px solid #3e3549}.prediction-intro strong{color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase}.prediction-intro p{margin:7px 0 0;font-size:12px;color:var(--muted)}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.metric{padding:12px;background:#211c29;border:1px solid #383142;border-radius:13px;min-width:0}.metric span{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.metric b{display:block;margin-top:4px;color:var(--text);font-size:15px;overflow-wrap:anywhere}.metric.target b{color:var(--gold);font-size:21px}.result-copy{font-size:12px;color:#d6cedf;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:11px 2px}.feedback-title{font-size:11px;color:var(--muted);margin:15px 0 8px}.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .stats-overview{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat-card{background:linear-gradient(145deg,#292236,#211c29);border:1px solid #40364c;border-radius:15px;padding:14px}.stat-card.primary-stat{grid-column:1/-1;background:linear-gradient(125deg,#392d40,#25202e);border-color:#5e4d70}.stat-card .value{display:block;color:var(--gold);font-size:25px;letter-spacing:-.04em;font-weight:720;line-height:1.1}.stat-card small{display:block;color:var(--muted);font-size:10px;margin-top:6px}.mode-stat{padding:14px 0;border-bottom:1px solid #393142}.mode-stat:last-child{border:0;padding-bottom:1px}.mode-stat-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.mode-stat-head b{font-size:13px}.mode-stat-head span{color:var(--gold);font-size:12px}.mode-stat-detail{display:flex;gap:13px;color:var(--muted);font-size:10px;margin-top:6px;flex-wrap:wrap}
+    .filter-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filter-field label,.field-label{display:block;font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}.control{width:100%;border:1px solid #474051;background:#15121c;color:var(--text);border-radius:11px;padding:11px 10px;outline:none;font-size:12px}.control:focus{border-color:var(--violet)}.history-toolbar{display:flex;gap:7px;margin:13px 0}.history-toolbar .btn{flex:1;padding:10px 6px;font-size:11px}.history-toolbar .btn.selected{border-color:var(--gold-deep);background:#382f25;color:#f0d99f}.table-wrap{overflow:auto;margin:0 -5px}.history-table{width:100%;border-collapse:collapse;min-width:490px;font-size:11px}.history-table th{text-align:left;color:var(--gold);font-weight:650;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:9px 7px;border-bottom:1px solid #4a4055;white-space:nowrap}.history-table td{padding:11px 7px;border-bottom:1px solid #332d3c;color:#ddd6e4;vertical-align:top}.history-table tr:last-child td{border-bottom:0}.outcome-tag{display:inline-block;border:1px solid #51465d;border-radius:100px;padding:3px 7px;color:#d1c6df;font-size:9px;white-space:nowrap}.outcome-tag.gain{color:var(--green);border-color:#3d604d}.outcome-tag.perte{color:var(--red);border-color:#674449}.outcome-tag.pending{color:var(--gold);border-color:#655236}
+    .settings-list{display:grid;gap:0}.setting-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #393142;font-size:12px}.setting-row:last-child{border-bottom:0}.setting-row span{color:var(--muted)}.setting-row b{text-align:right;font-weight:600;color:#e9e2ef;max-width:58%;overflow-wrap:anywhere}.admin-fields{display:grid;gap:11px}.admin-message{min-height:18px;font-size:11px;color:var(--muted);margin:8px 0 0}
+    .bottom-nav{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#15111dea;border-top:1px solid #352d3e;backdrop-filter:blur(18px)}.nav-inner{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.nav-item{appearance:none;border:0;background:transparent;border-radius:13px;padding:7px 2px 5px;color:#898194;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:color .18s ease,background .18s ease}.nav-item .nav-icon{width:23px;height:23px;display:grid;place-items:center}.nav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.nav-item.active{color:var(--gold);background:#292333}.nav-item.active svg{filter:drop-shadow(0 0 5px #d9b76544)}footer{text-align:center;color:#a990cb;font-size:10px;padding:25px 0 4px;letter-spacing:.04em}.gate{min-height:calc(100dvh - 190px);display:flex;align-items:center}.gate-card{width:100%;padding:22px;border:1px solid #493b56;border-radius:20px;background:#1d1826eF;box-shadow:var(--shadow)}.gate-card h2{font-size:21px;margin:0 0 8px}.gate-card p{font-size:13px;color:var(--muted);margin:0}.gate-mark{width:44px;height:44px;border:1px solid #796043;border-radius:15px;color:var(--gold);display:grid;place-items:center;font:700 16px Georgia,serif;margin-bottom:18px}.hidden{display:none!important}
+    @media(max-width:360px){.shell{padding:0 13px}.screen-head h2{font-size:24px}.panel{padding:14px}.mode-button{padding:12px}.filter-row{grid-template-columns:1fr}.live-pill{font-size:9px}.brand-title{font-size:12px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .rounds-used{margin-top:14px;padding-top:12px;border-top:1px solid #3b3345}.rounds-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.round-chip{display:flex;flex-direction:column;gap:3px;padding:8px;border:1px solid #393142;border-radius:9px;background:#17131e;min-width:0}.round-chip b{color:var(--gold);font-size:11px}.round-chip small{font-size:9px;color:var(--muted);overflow-wrap:anywhere}.round-chip.used{border-color:#47745c;background:#18241e}.round-chip.excluded{border-color:#765d37;background:#282116}.round-chip.outside{opacity:.55}.round-status{font-weight:700;letter-spacing:.04em}</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brandmark"><div class="mark" aria-hidden="true">ML</div><div><div class="brand-title">MIGUEL IA LUCKY JET</div><div class="brand-subtitle">COCKPIT D’ANALYSE</div></div></div>
+      <div id="connectionPill" class="live-pill" data-testid="status-connection"><span class="live-dot"></span>CONNEXION</div>
+    </header>
+
+    <section id="gate" class="gate" aria-live="polite">
+      <div class="gate-card">
+        <div class="gate-mark" aria-hidden="true">ML</div>
+        <p class="eyebrow">ESPACE TELEGRAM</p>
+        <h2 id="gateTitle" data-testid="text-gate-title">Vérification de l’accès</h2>
+        <p id="gateMessage" data-testid="status-gate">Chargement de votre session sécurisée…</p>
+        <button id="retryBoot" class="btn gold full hidden" type="button" data-testid="button-retry-access">Réessayer</button>
+      </div>
+    </section>
+
+    <div id="app" class="hidden">
+      <section id="screen-home" class="screen active" aria-label="Accueil">
+        <div class="hero-panel panel">
+          <div class="hero-kicker">Analyse en direct · Lucky Jet</div>
+          <h2>La lecture du jeu,<br>sans bruit.</h2>
+          <p>Trois moteurs indépendants. Une analyse fondée sur les derniers tours disponibles.</p>
+          <div class="signal-bar"><span>Session</span><b id="welcomeName" data-testid="text-welcome-user">Telegram</b></div>
+        </div>
+        <div class="screen-head"><p class="eyebrow">SÉLECTION DU MOTEUR</p><h2>Choisissez votre mode</h2><p>Chaque mode suit ses propres séquences et retours.</p></div>
+        <div class="mode-list">
+          <button class="mode-button primary" type="button" data-testid="button-predict-grosse" onclick="predict('grosse')"><span><span class="mode-name">Grosse Côte</span><span class="mode-range">2X–30X</span></span><span class="mode-arrow" aria-hidden="true">→</span></button>
+          <button class="mode-button" type="button" data-testid="button-predict-ultra" onclick="predict('ultra')"><span><span class="mode-name">Ultra</span><span class="mode-range">5X–100X</span></span><span class="mode-arrow" aria-hidden="true">→</span></button>
+          <button class="mode-button" type="button" data-testid="button-predict-2x10" onclick="predict('2X-10X')"><span><span class="mode-name">2X–10X</span><span class="mode-range">2X–10X</span></span><span class="mode-arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p class="mode-note">Les prédictions sont des analyses statistiques, pas une garantie de résultat.</p>
+        <div id="homeNotice" class="notice hidden" aria-live="polite" data-testid="status-home"></div>
+        <div id="homePrediction" class="prediction-view hidden" data-testid="content-home-prediction"></div>
+      </section>
+
+      <section id="screen-stats" class="screen" aria-label="Statistiques">
+        <div class="screen-head"><p class="eyebrow">VUE D’ENSEMBLE</p><h2>Stats</h2><p>Les retours enregistrés, au global et par moteur.</p></div>
+        <div id="statsState" class="panel" aria-live="polite" data-testid="status-stats"><div class="skeleton-block"></div><div class="skeleton"></div></div>
+        <div id="statsContent"></div>
+        <button class="btn full hidden" id="retryStats" type="button" onclick="loadStats()" data-testid="button-retry-stats">Recharger les statistiques</button>
+      </section>
+
+      <section id="screen-ai" class="screen" aria-label="Tableau de bord du moteur">
+        <div class="screen-head"><p class="eyebrow">ÉTAT ET APPRENTISSAGE</p><h2>IA</h2><p>Vue du moteur, de ses modes et de ses paramètres actifs.</p></div>
+        <div id="aiState" class="panel" aria-live="polite"><div class="skeleton-block"></div><div class="skeleton-block"></div></div>
+        <div id="aiContent" data-testid="content-ai-dashboard"></div>
+        <button class="btn full hidden" id="retryAI" type="button" onclick="loadAIDashboard()">Recharger le tableau IA</button>
+      </section>
+
+      <section id="screen-history" class="screen" aria-label="Historique">
+        <div class="screen-head"><p class="eyebrow">VOS ENREGISTREMENTS</p><h2>Historique</h2><p>Analyses et retours, filtrés à la demande.</p></div>
+        <div class="panel">
+          <div class="panel-top"><span class="panel-title">Période</span><span class="overline" id="historyCount" data-testid="text-history-count">—</span></div>
+          <div class="history-toolbar" role="group" aria-label="Période historique">
+            <button class="btn" id="scopeDay" type="button" onclick="setHistoryScope('day')" data-testid="filter-history-day">Aujourd’hui</button>
+            <button class="btn selected" id="scopeAll" type="button" onclick="setHistoryScope('all')" data-testid="filter-history-all">Tout</button>
+          </div>
+          <div class="filter-row">
+            <div class="filter-field"><label for="historyMode">Mode</label><select id="historyMode" class="control" data-testid="filter-history-mode" onchange="applyHistoryFilters()"><option value="">Tous les modes</option><option value="grosse">Grosse Côte</option><option value="ultra">Ultra</option><option value="2X-10X">2X – 10X</option></select></div>
+            <div class="filter-field"><label for="historyOutcome">Résultat</label><select id="historyOutcome" class="control" data-testid="filter-history-outcome" onchange="applyHistoryFilters()"><option value="">Tous les résultats</option><option value="gain">Gain</option><option value="perte">Perte</option><option value="moins1">Trop tôt</option><option value="plus1">Trop tard</option><option value="pending">En attente</option></select></div>
+          </div>
+        </div>
+        <div id="historyState" class="panel" aria-live="polite" data-testid="status-history"><div class="skeleton-block"></div><div class="skeleton-block"></div></div>
+        <div id="historyContent"></div>
+        <button class="btn full hidden" id="retryHistory" type="button" onclick="loadHistory()" data-testid="button-retry-history">Recharger l’historique</button>
+      </section>
+
+      <section id="screen-settings" class="screen" aria-label="Réglages">
+        <div class="screen-head"><p class="eyebrow">INFORMATIONS DU MOTEUR</p><h2>Réglages</h2><p>Paramètres réels de l’analyse et statut du compte.</p></div>
+        <div id="settingsState" class="panel" aria-live="polite" data-testid="status-settings"><div class="skeleton-block"></div><div class="skeleton"></div></div>
+        <div id="settingsContent"></div>
+        <button class="btn full hidden" id="retrySettings" type="button" onclick="loadSettings()" data-testid="button-retry-settings">Recharger les réglages</button>
+        <div id="adminPanel" class="panel hidden">
+          <div class="panel-top"><span class="panel-title">Gestion des accès</span><span class="overline">Propriétaire</span></div>
+          <div class="admin-fields">
+            <div><label class="field-label" for="targetId">ID Telegram</label><input id="targetId" class="control" inputmode="numeric" autocomplete="off" placeholder="Ex. 123456789" data-testid="input-admin-telegram-id"></div>
+            <div><label class="field-label" for="days">Durée d’accès</label><select id="days" class="control" data-testid="select-admin-duration"><option value="5">5 jours</option><option value="7">7 jours</option><option value="14">14 jours</option><option value="30">30 jours</option><option value="60">60 jours</option><option value="90">90 jours</option><option value="180">180 jours</option><option value="365">365 jours</option></select></div>
+            <button class="btn gold full" id="grantButton" type="button" onclick="grant()" data-testid="button-admin-grant">Accorder / prolonger l’accès</button>
+            <button class="btn danger full" id="revokeButton" type="button" onclick="revoke()" data-testid="button-admin-revoke">Révoquer l’accès</button>
+          </div>
+          <p id="adminMsg" class="admin-message" aria-live="polite" data-testid="status-admin"></p>
+          <div class="panel-top" style="margin-top:18px"><span class="panel-title">Utilisateurs et échéances</span><button class="btn subtle" type="button" onclick="loadAccessList()" data-testid="button-admin-refresh-access">Actualiser</button></div>
+          <p class="mode-note">Dates et heures en Africa/Douala (WAT, UTC+1).</p>
+          <div id="accessList" aria-live="polite"><p class="mode-note">Chargement des accès…</p></div>
+        </div>
+      </section>
+
+      <footer>Développeur : Miguel Lima</footer>
+    </div>
+  </main>
+  <nav id="bottomNav" class="bottom-nav hidden" aria-label="Navigation principale">
+    <div class="nav-inner">
+      <button class="nav-item active" type="button" data-screen="home" onclick="navigate('home')" data-testid="nav-home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg></span>Accueil</button>
+      <button class="nav-item" type="button" data-screen="stats" onclick="navigate('stats')" data-testid="nav-stats"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/><path d="M2 21h20"/></svg></span>Stats</button>
+      <button class="nav-item" type="button" data-screen="ai" onclick="navigate('ai')" data-testid="nav-ai"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><circle cx="12" cy="12" r="5"/></svg></span>IA</button>
+      <button class="nav-item" type="button" data-screen="history" onclick="navigate('history')" data-testid="nav-history"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg></span>Historique</button>
+      <button class="nav-item" type="button" data-screen="settings" onclick="navigate('settings')" data-testid="nav-settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.8Z" transform="translate(-1 -1) scale(1.08)"/></svg></span>Réglages</button>
+    </div>
+  </nav>
+
+  <script>
+    const API_BASE = '/miniapp/api';
+    const tg = window.Telegram?.WebApp;
+    tg?.ready();
+    tg?.expand();
+    const initData = tg?.initData || '';
+    let latestPrediction = null;
+    let currentUser = null;
+    let historyRows = [];
+    let historyScope = 'all';
+    let statsLoaded = false;
+    let settingsLoaded = false;
+    let aiLoaded = false;
+    let feedbackWasSaved = false;
+
+    const modeLabels = {grosse:'Grosse Côte',ultra:'Ultra','2X-10X':'2X – 10X'};
+    const outcomeLabels = {gain:'Gain',perte:'Perte',moins1:'Trop tôt',plus1:'Trop tard',pending:'En attente'};
+    function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function setNotice(id,message,type=''){const el=document.getElementById(id);el.textContent=message;el.className='notice'+(type?' '+type:'');}
+    function asText(value,fallback='—'){if(value===null||value===undefined||value==='')return fallback;if(typeof value==='object')return JSON.stringify(value);return String(value);}
+    async function api(path,opts={}){
+      const headers={'X-Telegram-Init-Data':initData,...(opts.headers||{})};
+      if(opts.body!==undefined)headers['Content-Type']='application/json';
+      const response=await fetch(API_BASE+path,{...opts,headers});
+      const raw=await response.text();
+      let data;
+      try{data=raw?JSON.parse(raw):{};}catch(_){throw new Error(response.ok?'Réponse serveur illisible.':'Le serveur a renvoyé une réponse non JSON ('+response.status+').');}
+      if(!response.ok||!data.ok)throw new Error(data.error||('Erreur serveur ('+response.status+').'));
+      return data;
+    }
+    function showGate(title,message,canRetry=false){
+      document.getElementById('gate').classList.remove('hidden');
+      document.getElementById('app').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+      document.getElementById('gateTitle').textContent=title;
+      document.getElementById('gateMessage').textContent=message;
+      document.getElementById('retryBoot').classList.toggle('hidden',!canRetry);
+      document.getElementById('connectionPill').innerHTML='<span class="live-dot"></span>HORS LIGNE';
+    }
+    async function boot(){
+      if(!initData){showGate('Ouvrez depuis Telegram','Cette Mini App fonctionne uniquement dans Telegram. Ouvrez-la depuis le bot pour transmettre votre session sécurisée.');return;}
+      showGate('Vérification de l’accès','Chargement de votre session sécurisée…');
+      try{
+        const data=await api('/me');
+        currentUser=data.user||{};
+        document.getElementById('gate').classList.add('hidden');
+        document.getElementById('app').classList.remove('hidden');
+        document.getElementById('bottomNav').classList.remove('hidden');
+        document.getElementById('connectionPill').innerHTML='<span class="live-dot"></span>SESSION ACTIVE';
+        document.getElementById('welcomeName').textContent=currentUser.first_name||('ID '+(currentUser.id||'Telegram'));
+        document.getElementById('adminPanel').classList.toggle('hidden',!data.is_owner);
+        loadStats();
+        if(data.is_owner)loadAccessList();
+      }catch(error){showGate('Accès indisponible',error.message,true);}
+    }
+    function navigate(name){
+      document.querySelectorAll('.screen').forEach(section=>section.classList.toggle('active',section.id==='screen-'+name));
+      document.querySelectorAll('.nav-item').forEach(button=>button.classList.toggle('active',button.dataset.screen===name));
+      if(name==='stats'&&!statsLoaded)loadStats();
+      if(name==='history')loadHistory();
+      if(name==='settings'&&!settingsLoaded)loadSettings();
+      if(name==='ai'&&!aiLoaded)loadAIDashboard();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function pick(obj,keys,fallback=''){
+      for(const key of keys){if(obj&&obj[key]!==undefined&&obj[key]!==null&&obj[key]!=='')return obj[key];}
+      return fallback;
+    }
+    function formatMetric(value,suffix=''){
+      if(value===undefined||value===null||value==='')return 'Non communiqué';
+      return asText(value)+suffix;
+    }
+    function readPredictionFields(data){
+      const p=data.prediction||{};
+      const r=data.record||{};
+      const recommendationStatus=pick(p,['recommendation_status'],r.prediction_context?.recommendation_status||'signal_non_confirme_donnees_insuffisantes');
+      const isRecommendationConfirmed=recommendationStatus==='eligible_baseline_beaten';
+      const target=isRecommendationConfirmed?pick(p,['target','cible','target_multiplier','prediction'],pick(r,['target','cible','target_multiplier'],'—')):'Signal non confirmé';
+      const thresholdProbabilities=p.threshold_probabilities||r.prediction_context?.threshold_probabilities||{};
+      const probabilityText=[2,5,10].map(t=>{const item=thresholdProbabilities[String(t)]||{};return {threshold:t,probability:item.probability,samples:item.samples??0,interval:item.interval_95,confidence:item.confidence_level};});
+      const probabilitySource=pick(p,['probability_source'],r.prediction_context?.probability_source??'GameData365');
+      const windowDiagnostics=p.window_diagnostics||r.prediction_context?.window_diagnostics||{};
+      const dataQuality=windowDiagnostics.data_quality;
+      const regimeStatus=windowDiagnostics.regime_shift?.status||'non évalué';
+      const assurance=pick(p,['assurance'],pick(r,['assurance'],'—'));
+      const threshold=pick(p,['operational_threshold','seuil_operationnel'],pick(r,['operational_threshold'],r.prediction_context?.operational_threshold??'—'));
+      const reliability=pick(p,['reliability','fiabilite'],pick(r,['fiabilite','reliability'],'—'));
+      const relevance=pick(p,['pertinence','relevance'],pick(r,['pertinence','relevance'],'—'));
+      const windowStart=pick(p,['window_start','fenetre_debut','fenêtre_debut'],'');
+      const windowEnd=pick(p,['window_end','fenetre_fin','fenêtre_fin'],'');
+      const optimalTime=pick(p,['optimal_time','moment_optimal','heure_cible'],'');
+      const timingParts=[];
+      if(windowStart&&windowEnd)timingParts.push(windowStart+' – '+windowEnd);
+      if(optimalTime)timingParts.push('Moment optimal '+optimalTime);
+      const multiplier=value=>{if(value==='—'||value===null||value===undefined)return '—';if(!Number.isFinite(Number(value)))return String(value);return String(value).toLowerCase().includes('x')?String(value):String(value)+'x';};
+      const percentage=value=>value==='—'?'—':(String(value).includes('%')?String(value):String(value)+'%');
+      return {
+        target:multiplier(target), recommendationStatus, isRecommendationConfirmed, probabilityText, probabilitySource, dataQuality, regimeStatus, assurance:multiplier(assurance), threshold:multiplier(threshold),
+        reliability:multiplier(reliability), relevance:percentage(relevance),
+        window:pick(p,['window','analysis_window','fenetre','fenêtre'],data.window??'—'),
+        calculationCount:pick(p,['calculation_count'],data.calculation_count??'—'),
+        evidence:pick(p,['evidence_level'],r.prediction_context?.evidence_level==='low'?'Échantillon faible':'Historique disponible'),
+        recommendationMessage:({signal_non_confirme_donnees_insuffisantes:'Données comparables insuffisantes',signal_non_confirme_qualite_donnees:'Qualité des données insuffisante',signal_non_confirme_evenements_ultra_insuffisants:'Événements Ultra comparables insuffisants',signal_non_confirme_validation_en_cours:'Validation chronologique en cours',signal_non_confirme_signaux_contradictoires:'Signaux contradictoires',signal_non_confirme_changement_regime:'Changement de distribution détecté'}[recommendationStatus]||'Estimation empirique disponible, calibration non acquise'),
+        calibrationSamples:pick(p,['calibration_samples'],r.prediction_context?.calibration_samples??0),
+        calibrationStatus:pick(p,['calibration_status'],r.prediction_context?.calibration_status??'insufficient_evidence'),
+        consensus:pick(p,['model_consensus'],r.prediction_context?.model_consensus??null),
+        ultraEventSamples:pick(p,['ultra_event_samples'],r.prediction_context?.ultra_event_samples??0),
+        ultraEventRelevance:pick(p,['ultra_event_relevance'],r.prediction_context?.ultra_event_relevance??0),
+        conservative:p.recommended?.conservative??'—', ambitious:p.recommended?.ambitieuse??'—',
+        timing:timingParts.join(' · ')||pick(p,['timing','timing_text','moment','timing_recommande','recommendation'],pick(r,['timing','moment','timing_recommande'],'—'))
+      };
+    }
+        function resultText(html){
+      const node=document.createElement('div');
+      node.innerHTML=String(html||'');
+      return (node.textContent||node.innerText||'').replace(/\n{3,}/g,'\n\n').trim();
+    }
+    function roundsMarkup(data){
+      const rounds=Array.isArray(data.rounds)?data.rounds:[];
+      if(!rounds.length)return '';
+      const used=rounds.filter(r=>r.used_in_calculation).length;
+      const selected=rounds.filter(r=>r.selected).length;
+      return '<div class="rounds-used"><div class="panel-top"><span class="panel-title">Tours GameData365 reçus</span><span class="overline">Plus récent → plus ancien · '+rounds.length+'</span></div><p class="mode-note">Fenêtre sélectionnée : '+selected+' tours · réellement utilisés dans les calculs : '+used+'</p><div class="rounds-list">'+rounds.map((r,i)=>{
+        const cls=r.used_in_calculation?'used':(r.selected?'excluded':'outside');
+        const status=r.used_in_calculation?'UTILISÉ':(r.selected?'EXCLU · >=10x':'HORS FENÊTRE');
+        return '<span class="round-chip '+cls+'"><b>'+(i+1)+'. '+esc(r.multiplier)+'x</b><small class="round-status">'+status+'</small><small>'+esc(r.timestamp||r.round_id||'')+'</small></span>';
+      }).join('')+'</div></div>';
+    }
+    function predictionMarkup(data){
+      const fields=readPredictionFields(data);
+      const mode=modeLabels[data.mode]||data.mode||'Analyse';
+      return '<div class="panel">'+
+        '<div class="prediction-intro"><strong>'+esc(mode)+'</strong><p>Fenêtre sélectionnée : '+esc(fields.window)+' / 20 tours · valeurs de calcul : '+esc(fields.calculationCount)+'</p><p class="evidence-note">'+esc(fields.evidence)+' · '+(fields.calibrationStatus==='empirical_context_matched'?'repères empiriques disponibles':'Assurance/Fiabilité non calibrées : 20 retours comparables requis')+' · '+esc(fields.calibrationSamples)+' retours traçables · accord interne '+(fields.consensus===null?'—':esc((Number(fields.consensus)*100).toFixed(1)+'%'))+(data.mode==='ultra'?' · événements similaires '+esc(fields.ultraEventSamples)+' ('+esc(fields.ultraEventRelevance)+'%)':'')+'</p></div>'+ 
+        '<div class="metric-grid"><div class="metric target"><span>'+(fields.isRecommendationConfirmed?'Cible estimée':'Décision')+'</span><b data-testid="text-prediction-target">'+esc(fields.target)+'</b></div>'+
+        '<div class="metric"><span>Assurance · P20</span><b data-testid="text-prediction-assurance">'+esc(fields.assurance)+'</b></div>'+
+        '<div class="metric"><span>Seuil opérationnel</span><b data-testid="text-prediction-threshold">'+esc(fields.threshold)+'</b></div>'+
+        '<div class="metric"><span>Fiabilité · médiane</span><b data-testid="text-prediction-reliability">'+esc(fields.reliability)+'</b></div>'+
+        '<div class="metric"><span>Pertinence contextuelle</span><b data-testid="text-prediction-relevance">'+esc(fields.relevance)+'</b></div>'+
+        '<div class="metric"><span>Timing optimal</span><b data-testid="text-prediction-timing">'+esc(fields.timing)+'</b></div></div>'+ 
+        '<div class="rounds-used"><div class="panel-top"><span class="panel-title">Probabilités empiriques de seuil</span><span class="overline">Source : '+esc(fields.probabilitySource)+' · non calibrées avant validation chronologique</span></div><div class="metric-grid">'+fields.probabilityText.map(item=>'<div class="metric"><span>Atteindre '+item.threshold+'x</span><b>'+((item.probability===undefined||item.probability===null)?'Non estimable':(Number(item.probability*100).toFixed(1)+'%'))+'</b><small>n='+esc(item.samples)+(item.interval?' · IC95 '+Number(item.interval[0]*100).toFixed(1)+'–'+Number(item.interval[1]*100).toFixed(1)+'%':'')+(item.confidence?' · confiance '+esc(item.confidence):'')+'</small></div>').join('')+'</div></div>'+
+        (fields.isRecommendationConfirmed?'':'<p class="result-copy">⚠️ Signal non confirmé : '+esc(fields.recommendationMessage)+'. La cible expérimentale n’est pas présentée comme une recommandation.</p>')+
+        (fields.isRecommendationConfirmed?'<p class="result-copy">Repères : conservatrice '+esc(fields.conservative)+'x · ambitieuse '+esc(fields.ambitious)+'x</p>':'')+
+        (latestPrediction&&latestPrediction.prediction_id?'<div class="feedback-title">Votre retour affine la mémoire de ce mode</div><div class="feedback-grid">'+
+          '<button class="btn gold" type="button" onclick="sendFeedback(\'gain\')" data-testid="button-feedback-gain">Gain</button>'+
+          '<button class="btn" type="button" onclick="sendFeedback(\'perte\')" data-testid="button-feedback-perte">Perte</button>'+
+          '<button class="btn" type="button" onclick="sendFeedback(\'moins1\')" data-testid="button-feedback-too-early">Trop tôt</button>'+
+          '<button class="btn" type="button" onclick="sendFeedback(\'plus1\')" data-testid="button-feedback-too-late">Trop tard</button></div><div id="feedbackMsg" class="admin-message" aria-live="polite" data-testid="status-feedback"></div>':(feedbackWasSaved?'<div class="notice success" data-testid="status-feedback-saved">Retour enregistré pour cette analyse.</div>':'<div class="notice">Feedback déjà envoyé ou indisponible pour cette analyse.</div>'))+
+        roundsMarkup(data)+
+        '</div>';
+    }
+        function setPrediction(data){
+      feedbackWasSaved=false;
+      window.lastPredictionData=data;
+      latestPrediction={mode:data.mode,prediction_id:data.record?.prediction_id};
+      const home=document.getElementById('homePrediction');
+      home.innerHTML=predictionMarkup(data);
+      home.classList.remove('hidden');
+      document.getElementById('homeNotice').classList.add('hidden');
+      // La prédiction reste sur Accueil; l'onglet IA est un tableau de bord distinct.
+    }
+    async function predict(mode){
+      navigate('home');
+      const home=document.getElementById('homePrediction');
+      home.classList.remove('hidden');
+      home.innerHTML='<div class="panel" aria-live="polite"><div class="loading-line">Connexion à GameData365…</div><p class="mode-note">L’analyse continue en arrière-plan. Tu peux attendre ici pendant la récupération des tours.</p><div class="skeleton-block"></div><div class="skeleton-block"></div></div>';
+      document.querySelectorAll('.mode-button').forEach(button=>button.disabled=true);
+      try{
+        const started=await api('/predict',{method:'POST',body:JSON.stringify({mode})});
+        if(!started.job_id)throw new Error('La tâche de prédiction n’a pas été créée.');
+        let status=started;
+        while(status.status==='waiting'||status.status==='processing'){
+          const message=esc(status.message||'Récupération et analyse des tours GameData365…');
+          home.innerHTML='<div class="panel" aria-live="polite"><div class="loading-line">'+message+'</div><p class="mode-note">Les résultats >=10x sont conservés dans l’historique et exclus des calculs ordinaires.</p><div class="skeleton-block"></div><div class="skeleton-block"></div></div>';
+          await new Promise(resolve=>setTimeout(resolve,2000));
+          status=await api('/predict/status/'+encodeURIComponent(started.job_id));
+        }
+        if(status.status==='error')throw new Error(status.error||'Analyse indisponible.');
+        if(status.status!=='complete'||!status.result)throw new Error('Réponse de tâche de prédiction invalide.');
+        setPrediction(status.result);
+        loadStats();
+      }catch(error){
+        home.classList.add('hidden');
+        setNotice('homeNotice',error.message,'error');
+        document.getElementById('homeNotice').classList.remove('hidden');
+      }finally{document.querySelectorAll('.mode-button').forEach(button=>button.disabled=false);}
+    }
+    async function sendFeedback(outcome){
+      if(!latestPrediction?.prediction_id)return;
+      let max_cote=null, max_cote_time='';
+      if(outcome==='gain'||outcome==='perte'){
+        const rawMax=window.prompt('Quel multiplicateur maximal a été atteint ? (ex. 4.8x)');
+        if(rawMax===null)return;
+        max_cote=Number(String(rawMax).toLowerCase().replace('x','').replace(',','.').trim());
+        if(!Number.isFinite(max_cote)||max_cote<1||max_cote>10000){window.alert('Saisissez un multiplicateur entre 1x et 10000x.');return;}
+        const rawTime=window.prompt('Heure du maximum (facultatif) : HH:MM ou HH:MM:SS. Laissez vide si inconnue.');
+        max_cote_time=rawTime===null?'':rawTime.trim();
+        if(max_cote_time&&!/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(max_cote_time)){window.alert('Format d’heure invalide. Utilisez HH:MM ou HH:MM:SS.');return;}
+      }
+      const message=document.getElementById('feedbackMsg');
+      message.textContent='Enregistrement du retour…';
+      document.querySelectorAll('.feedback-grid button').forEach(button=>button.disabled=true);
+      try{
+        await api('/feedback',{method:'POST',body:JSON.stringify({...latestPrediction,outcome,...(max_cote!==null?{max_cote,max_cote_time}:{})})});
+        latestPrediction=null;
+        feedbackWasSaved=true;
+        message.textContent='Retour enregistré pour cette analyse.';
+        message.className='notice success';
+        document.getElementById('homePrediction').innerHTML=predictionMarkupFromCurrent();
+        loadStats();
+      }catch(error){
+        message.textContent=error.message;
+        message.className='notice error';
+        document.querySelectorAll('.feedback-grid button').forEach(button=>button.disabled=false);
+      }
+    }
+    function predictionMarkupFromCurrent(){
+      const currentData=window.lastPredictionData;
+      return currentData?(feedbackWasSaved?predictionMarkup({...currentData,record:{...currentData.record,outcome:'feedback_saved'}}):predictionMarkup(currentData)):'<div class="panel"><div class="notice success">Retour enregistré.</div></div>';
+    }
+    async function loadStats(){
+      const state=document.getElementById('statsState'),content=document.getElementById('statsContent'),retry=document.getElementById('retryStats');
+      state.classList.remove('hidden');retry.classList.add('hidden');content.innerHTML='<div class="skeleton-block"></div><div class="skeleton-block"></div>';
+      try{
+        const d=await api('/stats');statsLoaded=true;state.classList.add('hidden');retry.classList.add('hidden');
+        const t=d.total||{};
+        content.innerHTML='<div class="stats-overview">'+
+          '<div class="stat-card primary-stat"><span class="value" data-testid="stat-total-feedbacks">'+esc(t.retours??0)+'</span><small>Retours directionnels V2</small></div>'+
+          '<div class="stat-card"><span class="value" data-testid="stat-win-rate">'+esc(t.taux_gain??0)+'%</span><small>Gain au seuil opérationnel</small></div>'+
+          '<div class="stat-card"><span class="value" data-testid="stat-total-wins">'+esc(t.gains??0)+'</span><small>Gains au seuil opérationnel</small></div>'+
+          '<div class="stat-card"><span class="value" data-testid="stat-total-losses">'+esc(t.pertes??0)+'</span><small>Pertes au seuil opérationnel</small></div>'+
+          '<div class="stat-card"><span class="value" data-testid="stat-feedback-count">'+esc(d.feedbacks_totaux??0)+'</span><small>Feedbacks V2 traçables</small></div>'+
+          '<div class="stat-card"><span class="value" data-testid="stat-unverified-history">'+esc(d.unverified_history?.retours??0)+'</span><small>Historique non vérifiable</small></div></div>'+
+          '<p class="mode-note">Les prédictions sans contexte complet ou avec moins de cinq valeurs ordinaires restent dans l’historique, mais ne servent pas à mesurer les performances du moteur V2.</p>'+
+          '<div class="panel"><div class="panel-top"><span class="panel-title">Performance par mode</span><span class="overline">Retours V2 traçables</span></div><div id="modeStats"></div></div>';
+        const byMode=d.by_mode||{};
+        const statsRows=[['grosse','Grosse Côte'],['ultra','Ultra'],['2X-10X','2X – 10X']];
+        document.getElementById('modeStats').innerHTML=statsRows.map(([key,label])=>{
+          const row=byMode[key]||{};
+          return '<div class="mode-stat" data-testid="stat-mode-'+esc(key)+'"><div class="mode-stat-head"><b>'+esc(label)+'</b><span>'+esc(row.taux_gain??0)+'% gains</span></div><div class="mode-stat-detail"><span>'+esc(row.gains??0)+' gains</span><span>'+esc(row.pertes??0)+' pertes</span><span>'+esc(row.retours??0)+' retours</span></div></div>';
+        }).join('');
+      }catch(error){statsLoaded=false;content.innerHTML='';state.classList.remove('hidden');state.innerHTML='<div class="notice error" data-testid="error-stats">'+esc(error.message)+'</div>';retry.classList.remove('hidden');}
+    }
+    function setHistoryScope(scope){
+      historyScope=scope;
+      document.getElementById('scopeDay').classList.toggle('selected',scope==='day');
+      document.getElementById('scopeAll').classList.toggle('selected',scope==='all');
+      loadHistory();
+    }
+    function applyHistoryFilters(){renderHistory();}
+    function actualMaximum(record){const value=pick(record,['max_cote','actual_maximum','actual_max','maximum','max_multiplier','actual_result','result_max','actual'],'—');return value==='—'?'—':(String(value).toLowerCase().includes('x')?value:String(value)+'x');}
+    function renderHistory(){
+      const content=document.getElementById('historyContent');
+      const mode=document.getElementById('historyMode').value;
+      const outcome=document.getElementById('historyOutcome').value;
+      const filtered=historyRows.filter(record=>(!mode||record.mode===mode)&&(!outcome||record.outcome===outcome));
+      document.getElementById('historyCount').textContent=filtered.length+' entrée'+(filtered.length===1?'':'s');
+      if(!filtered.length){content.innerHTML='<div class="panel"><div class="panel-title">Aucun enregistrement</div><p class="mode-note">Aucune ligne ne correspond à cette période et à ces filtres.</p></div>';return;}
+      content.innerHTML='<div class="panel"><div class="table-wrap"><table class="history-table"><thead><tr><th>Date / heure</th><th>Mode</th><th>Cible</th><th>Issue / retour</th><th>Max. réel</th><th>Heure du max</th></tr></thead><tbody>'+
+        filtered.slice().reverse().map((r,index)=>{
+          const outcomeValue=r.outcome||'pending';
+          const target=r.target??r.cible??'—';
+          const status=r.prediction_context?.recommendation_status||'';
+          const targetText=status==='eligible_baseline_beaten'?(String(target).toUpperCase().includes('X')?target:target+'X'):'Expérimentale · non recommandée';
+          return '<tr data-testid="row-history-'+esc(r.prediction_id||index)+'"><td>'+esc(r.timestamp||'—')+'</td><td>'+esc(modeLabels[r.mode]||r.mode||'—')+'</td><td>'+esc(targetText)+'</td><td><span class="outcome-tag '+esc(outcomeValue)+'">'+esc(outcomeLabels[outcomeValue]||outcomeValue)+'</span></td><td>'+esc(actualMaximum(r))+'</td><td>'+esc(r.max_cote_time||'—')+'</td></tr>';
+        }).join('')+'</tbody></table></div></div>';
+    }
+    async function loadHistory(){
+      const state=document.getElementById('historyState'),content=document.getElementById('historyContent'),retry=document.getElementById('retryHistory');
+      state.classList.remove('hidden');state.innerHTML='<div class="skeleton-block"></div><div class="skeleton-block"></div>';content.innerHTML='';retry.classList.add('hidden');
+      try{
+        const params=new URLSearchParams({scope:historyScope});
+        const mode=document.getElementById('historyMode').value;
+        const outcome=document.getElementById('historyOutcome').value;
+        if(mode)params.set('mode',mode);if(outcome)params.set('outcome',outcome);
+        const data=await api('/history?'+params.toString());
+        historyRows=Array.isArray(data.records)?data.records:[];
+        state.classList.add('hidden');renderHistory();
+      }catch(error){state.classList.remove('hidden');state.innerHTML='<div class="notice error" data-testid="error-history">'+esc(error.message)+'</div>';retry.classList.remove('hidden');}
+    }
+    async function loadAIDashboard(){
+      const state=document.getElementById('aiState'),content=document.getElementById('aiContent'),retry=document.getElementById('retryAI');
+      state.classList.remove('hidden');state.innerHTML='<div class="skeleton-block"></div><div class="skeleton-block"></div>';retry.classList.add('hidden');
+      try{
+        const [data,stats]=await Promise.all([api('/settings'),api('/stats')]);
+        aiLoaded=true;state.classList.add('hidden');
+        const rows=settingRows(data);
+        const modeRows=[['grosse','Grosse Côte'],['2X-10X','2X–10X'],['ultra','Ultra']].map(([key,label])=>{
+          const row=(stats.by_mode||{})[key]||{};
+          const validation=(stats.validation_by_mode||{})[key]||{};
+          const rate=validation.target_hit_rate!=null?(Number(validation.target_hit_rate*100).toFixed(1)+'% atteinte cible · n='+validation.target_labeled_samples):'Taux d’atteinte cible indisponible';
+          const risk=validation.target_overestimation_risk!=null?('Risque de surestimation expérimental '+Number(validation.target_overestimation_risk*100).toFixed(1)+'%'):'Risque de surestimation —';
+          const targetValidation=validation.target_probability_validation||{};
+          const targetBrier=targetValidation.brier_score==null?'Brier cible —':'Brier cible '+targetValidation.brier_score;
+          const targetCalibration=targetValidation.expected_calibration_error==null?'ECE —':'ECE '+targetValidation.expected_calibration_error+' · log-loss '+(targetValidation.log_loss??'—');
+          const targetBaseline=targetValidation.baseline_walk_forward_brier==null?'Baseline —':'Baseline '+targetValidation.baseline_walk_forward_brier;
+          const recommendedRate=validation.recommended_target_hit_rate==null?'Taux des cibles recommandées —':'Taux des cibles recommandées '+Number(validation.recommended_target_hit_rate*100).toFixed(1)+'% · n='+validation.recommended_target_samples;
+          const assuranceRate=validation.assurance_hit_rate==null?'Atteinte assurance —':'Atteinte assurance '+Number(validation.assurance_hit_rate*100).toFixed(1)+'% · n='+validation.assurance_evaluations;
+          const reliabilityRate=validation.reliability_hit_rate==null?'Atteinte fiabilité —':'Atteinte fiabilité '+Number(validation.reliability_hit_rate*100).toFixed(1)+'% · n='+validation.reliability_evaluations;
+          const targetStatus=targetValidation.beats_baseline?'Brier cible supérieur à la référence':'Brier cible ne bat pas encore la référence';
+          const aggregate=validation.threshold_aggregate||{};
+          const aggregateStatus=aggregate.model_brier_mean==null?'Brier seuils —':'Brier seuils '+aggregate.model_brier_mean+' / baseline '+aggregate.baseline_brier_mean;
+          const thresholdRows=Object.entries(validation.thresholds||{}).map(([threshold,item])=>threshold+'x '+(item.hit_rate==null?'—':Number(item.hit_rate*100).toFixed(1)+'%')+' · Brier '+(item.brier_score??'—')+' · log-loss '+(item.log_loss??'—')).join(' | ');
+          const drift=validation.target_drift?.status==='possible_drift'?'Dérive possible détectée':'Dérive non établie';
+          const median=validation.median_actual_max==null?'Max médian —':'Max médian '+validation.median_actual_max+'x';
+          const independent=(stats.independent_model_validation_by_mode||{})[key]||{};
+          const modelLabels={markov:'Markov',bayes:'Bayes',trend:'Tendance',momentum:'Momentum'};
+          const independentRows=Object.entries(independent.models||{}).map(([model,thresholds])=>{
+            const values=Object.entries(thresholds||{}).map(([threshold,item])=>{
+              const status=item.status==='validated_against_baseline'?'validé':(item.status==='does_not_beat_baseline'?'ne bat pas la référence':'en attente');
+              return threshold+'x · n='+item.evaluations+' · Brier '+(item.brier_score??'—')+' / réf. '+(item.baseline_walk_forward_brier??'—')+' · log-loss '+(item.log_loss??'—')+' · ECE '+(item.expected_calibration_error??'—')+' · '+status;
+            }).join(' | ');
+            return '<span><b>'+esc(modelLabels[model]||model)+'</b> : '+esc(values||'prévisions en attente')+'</span>';
+          }).join('');
+          const independentStatus=independent.status==='evaluation_available'?'Validation individuelle en collecte · '+(independent.forecast_rows||0)+' rounds résolus':'Validation individuelle : données futures en attente';
+          return '<div class="mode-stat" data-testid="ai-mode-'+esc(key)+'"><div class="mode-stat-head"><b>'+label+' · validation cible</b><span>'+esc(rate)+'</span></div><div class="mode-stat-detail"><span>'+esc(row.retours??0)+' retours opérationnels</span><span>'+esc(risk)+'</span><span>'+esc(targetBrier)+'</span><span>'+esc(targetBaseline)+'</span><span>'+esc(recommendedRate)+'</span><span>'+esc(assuranceRate)+'</span><span>'+esc(reliabilityRate)+'</span><span>'+esc(targetStatus)+'</span><span>'+esc(targetCalibration)+'</span><span>'+esc(aggregateStatus)+'</span><span>'+esc(median)+'</span><span>'+esc(drift)+'</span><span>'+esc(thresholdRows||'Seuils en attente')+'</span></div><div class="mode-stat-detail"><span><b>Validation individuelle Markov / Bayes / tendance / momentum</b></span><span>'+esc(independentStatus)+'</span>'+independentRows+'</div></div>';
+        }).join('');
+        content.innerHTML='<div class="panel"><div class="panel-top"><span class="panel-title">Performance des trois moteurs</span><span class="overline">Retours vérifiés par mode</span></div>'+modeRows+'</div>'+
+          '<div class="panel"><div class="panel-top"><span class="panel-title">État du moteur</span><span class="overline">Configuration active</span></div><div class="settings-list">'+rows.map(([label,value])=>'<div class="setting-row"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>').join('')+'</div></div>';
+      }catch(error){aiLoaded=false;state.classList.remove('hidden');state.innerHTML='<div class="notice error">'+esc(error.message)+'</div>';retry.classList.remove('hidden');}
+    }
+        function settingRows(data){
+      const modes=Array.isArray(data.modes)?data.modes.map(mode=>{
+        if(typeof mode==='string')return modeLabels[mode]||mode;
+        const key=mode.key||mode.id||mode.mode||mode.name;
+        const range=mode.range||(mode.min_target!=null&&mode.max_target!=null?(Number(mode.min_target)+'X–'+Number(mode.max_target)+'X'):'');
+        return (mode.label||mode.name||modeLabels[key]||key||'Mode')+(range?' · '+range:'');
+      }).join(', '):(data.modes&&typeof data.modes==='object'?Object.entries(data.modes).map(([key,value])=>modeLabels[key]||String(value)).join(', '):'Grosse Côte (2X–30X) · Ultra (5X–100X) · 2X–10X');
+      const analysisWindow=data.analysis_window;
+      const windowValue=analysisWindow&&typeof analysisWindow==='object'
+        ? (analysisWindow.min??'—')+'–'+(analysisWindow.max??'—')
+        : analysisWindow;
+      const sequences=Array.isArray(data.sequence_lengths)?data.sequence_lengths.join(', '):asText(data.sequence_lengths);
+      const rows=[['Modes actifs',modes],['Fenêtre d’analyse',windowValue==null?'—':windowValue+' tours'],['Longueurs de séquence',sequences],['Source des tours',data.data_source||data.source||'GameData365'],['Ordre des tours',data.round_order||'newest-first'],['Filtre de calcul',data.excluded_from_calculation||'>=10x exclu'],['Limite de récupération',data.rounds_limit==null?'—':data.rounds_limit+' tours'],['Identifiant du jeu',data.game_id||'—'],['Réentraînement automatique',data.feedback_retrain_threshold==null?'—':data.feedback_retrain_threshold+' feedbacks directionnels par mode'],['Statut du compte',data.is_owner?'Propriétaire':'Accès autorisé']];
+      Object.entries(data.adaptive_modes||{}).forEach(([mode,settings])=>{
+        const label=modeLabels[mode]||mode;
+        rows.push(['Seuil de motifs · '+label,settings.pattern_threshold]);
+        rows.push(['Délai initial de secours · '+label,settings.minute_offset_base+' min']);
+      });
+      return rows;
+    }
+    async function loadSettings(){
+      const state=document.getElementById('settingsState'),content=document.getElementById('settingsContent'),retry=document.getElementById('retrySettings');
+      state.classList.remove('hidden');state.innerHTML='<div class="skeleton-block"></div><div class="skeleton"></div>';retry.classList.add('hidden');
+      try{
+        const data=await api('/settings');settingsLoaded=true;state.classList.add('hidden');
+        content.innerHTML='<div class="panel"><div class="panel-top"><span class="panel-title">Configuration actuelle</span><span class="overline">Lecture seule</span></div><div class="settings-list">'+settingRows(data).map(([label,value])=>'<div class="setting-row"><span>'+esc(label)+'</span><b data-testid="setting-'+esc(label.toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'">'+esc(value)+'</b></div>').join('')+'</div></div>';
+      }catch(error){settingsLoaded=false;content.innerHTML='';state.classList.remove('hidden');state.innerHTML='<div class="notice error" data-testid="error-settings">'+esc(error.message)+'</div>';retry.classList.remove('hidden');}
+    }
+    function targetTelegramId(){
+      const input=document.getElementById('targetId');
+      const value=input.value.trim();
+      if(!/^\d+$/.test(value)){input.focus();throw new Error('Saisissez un ID Telegram numérique valide.');}
+      return value;
+    }
+    async function loadAccessList(){
+      const host=document.getElementById('accessList');
+      if(!host)return;
+      host.innerHTML='<p class="mode-note">Chargement des accès…</p>';
+      try{
+        const data=await api('/admin/access');
+        const rows=Array.isArray(data.access)?data.access:[];
+        if(!rows.length){host.innerHTML='<p class="mode-note">Aucun accès enregistré.</p>';return;}
+        host.innerHTML='<div class="table-wrap"><table class="history-table"><thead><tr><th>ID Telegram</th><th>Expiration WAT</th><th>Statut</th></tr></thead><tbody>'+rows.map(item=>{
+          const status=String(item.status||'inconnu');
+          return '<tr><td>'+esc(item.telegram_id)+'</td><td>'+esc(item.expires_at||'—')+'</td><td>'+esc(status)+'</td></tr>';
+        }).join('')+'</tbody></table></div>';
+      }catch(error){host.innerHTML='<div class="notice error">'+esc(error.message)+'</div>';}
+    }
+    async function grant(){
+      const msg=document.getElementById('adminMsg');
+      try{
+        const telegram_id=targetTelegramId();
+        document.getElementById('grantButton').disabled=true;msg.textContent='Mise à jour de l’accès…';
+        const data=await api('/admin/grant',{method:'POST',body:JSON.stringify({telegram_id,days:Number(document.getElementById('days').value)})});
+        msg.textContent='Accès actif jusqu’au '+(data.expires_at||'—');msg.className='admin-message notice success';loadAccessList();
+      }catch(error){msg.textContent=error.message;msg.className='admin-message notice error';}
+      finally{document.getElementById('grantButton').disabled=false;}
+    }
+    async function revoke(){
+      const msg=document.getElementById('adminMsg');
+      try{
+        const telegram_id=targetTelegramId();
+        document.getElementById('revokeButton').disabled=true;msg.textContent='Révocation en cours…';
+        await api('/admin/revoke',{method:'POST',body:JSON.stringify({telegram_id})});
+        msg.textContent='Accès révoqué.';msg.className='admin-message notice success';loadAccessList();
+      }catch(error){msg.textContent=error.message;msg.className='admin-message notice error';}
+      finally{document.getElementById('revokeButton').disabled=false;}
+    }
+    document.getElementById('retryBoot').addEventListener('click',boot);
+    window.lastPredictionData=null;
+    boot();
+  </script>
+</body>
+</html>
