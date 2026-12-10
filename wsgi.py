@@ -1,4 +1,4 @@
-"""Entrée WSGI facultative pour Gunicorn/Replit Deployments.
+"""Entrée WSGI facultative pour Gunicorn / FadeHost.
 
 Pour une exécution directe, `python main.py` reste disponible.
 """
@@ -11,7 +11,7 @@ app = engine.app
 
 webhook_base = os.getenv("WEBHOOK_URL", "").strip()
 if not engine.BOT_TOKEN or engine.BOT_TOKEN == "TON_BOT_TOKEN_ICI":
-    raise RuntimeError("Le secret BOT_TOKEN doit être configuré dans Replit.")
+    raise RuntimeError("Le secret BOT_TOKEN doit être configuré dans l’environnement de déploiement.")
 if not webhook_base.startswith("https://"):
     raise RuntimeError("Pour Gunicorn, configure WEBHOOK_URL avec l'URL publique HTTPS de l'application.")
 
