@@ -140,6 +140,33 @@
     let settingsLoaded = false;
     let aiLoaded = false;
     let feedbackWasSaved = false;
+    let ownerPresenceTimer = null;
+    let ownerPresenceEnabled = false;
+    async function sendOwnerPresence(active=true){
+      if(!ownerPresenceEnabled) return;
+      try { await api('/live-loss/presence',{method:'POST',body:JSON.stringify({active})}); }
+      catch(error){ console.warn('Présence collecteur:',error.message); }
+    }
+    function startOwnerPresence(){
+      ownerPresenceEnabled = true;
+      sendOwnerPresence(true);
+      if(ownerPresenceTimer) clearInterval(ownerPresenceTimer);
+      ownerPresenceTimer = setInterval(()=>{
+        if(document.visibilityState === 'visible') sendOwnerPresence(true);
+        else sendOwnerPresence(false);
+      },30000);
+    }
+    function stopOwnerPresence(){
+      if(ownerPresenceTimer) clearInterval(ownerPresenceTimer);
+      ownerPresenceTimer = null;
+      sendOwnerPresence(false);
+    }
+    document.addEventListener('visibilitychange',()=>{
+      if(!ownerPresenceEnabled) return;
+      if(document.visibilityState === 'visible') sendOwnerPresence(true);
+      else sendOwnerPresence(false);
+    });
+    window.addEventListener('pagehide',stopOwnerPresence);
 
     const modeLabels = {grosse:'Grosse Côte',ultra:'Ultra','2X-10X':'2X – 10X'};
     const outcomeLabels = {gain:'Gain',perte:'Perte',moins1:'Trop tôt',plus1:'Trop tard',pending:'En attente'};
@@ -171,6 +198,7 @@
       try{
         const data=await api('/me');
         currentUser=data.user||{};
+        if(data.is_owner) startOwnerPresence();
         document.getElementById('gate').classList.add('hidden');
         document.getElementById('app').classList.remove('hidden');
         document.getElementById('bottomNav').classList.remove('hidden');
@@ -203,16 +231,29 @@
       const r=data.record||{};
       const recommendationStatus=pick(p,['recommendation_status'],r.prediction_context?.recommendation_status||'signal_non_confirme_donnees_insuffisantes');
       const isRecommendationConfirmed=recommendationStatus==='eligible_baseline_beaten';
-      const target=isRecommendationConfirmed?pick(p,['target','cible','target_multiplier','prediction'],pick(r,['target','cible','target_multiplier'],'—')):'Signal non confirmé';
+      const target=pick(p,['target','cible','target_multiplier','prediction'],pick(r,['target','cible','target_multiplier'],'—'));
+      const targetLabel=isRecommendationConfirmed?'Cible validée':'Cible candidate · expérimentale';
+      const targetRange=data.mode==='ultra'?'Plage du mode : 5x–100x':(data.mode==='grosse'?'Plage du mode : 2x–30x':'Plage du mode : 2x–10x');
       const thresholdProbabilities=p.threshold_probabilities||r.prediction_context?.threshold_probabilities||{};
-      const probabilityText=[2,5,10].map(t=>{const item=thresholdProbabilities[String(t)]||{};return {threshold:t,probability:item.probability,samples:item.samples??0,interval:item.interval_95,confidence:item.confidence_level};});
+      const thresholdList=data.mode==='ultra'?[5,10,25,30,100]:(data.mode==='grosse'?[2,5,10,25,30]:[2,5,10]);
+      const probabilityText=thresholdList.map(t=>{const item=thresholdProbabilities[String(t)]||{};return {threshold:t,probability:item.probability,samples:item.samples??0,interval:item.interval_95,confidence:item.confidence_level};});
       const probabilitySource=pick(p,['probability_source'],r.prediction_context?.probability_source??'GameData365');
       const windowDiagnostics=p.window_diagnostics||r.prediction_context?.window_diagnostics||{};
       const dataQuality=windowDiagnostics.data_quality;
       const regimeStatus=windowDiagnostics.regime_shift?.status||'non évalué';
-      const assurance=pick(p,['assurance'],pick(r,['assurance'],'—'));
+      const provisionalWindowMetrics=Boolean(p.provisional_window_metrics??r.prediction_context?.provisional_window_metrics??false);
+      const liveLoss=p.live_loss_context||r.prediction_context?.live_loss_context||{};
+      const loss60=liveLoss.window_60||{};
+      const loss180=liveLoss.window_180||{};
+      const lossRisk=liveLoss.enabled===false?'Collecteur indisponible':(liveLoss.stale&&liveLoss.has_observations?'Données périmées':(!liveLoss.observations_available?'En attente de données':(String(liveLoss.risk_level||'non évalué')+' · '+String(liveLoss.risk_index??0)+'/100')));
+      const lossDetail=liveLoss.stale&&liveLoss.has_observations?'Dernière fenêtre de surveillance trop ancienne':(!liveLoss.has_observations?'Aucun tour récent observé':'60 s : <1,99x '+String(loss60.below_1_99_count??0)+' · <2,00x '+String(loss60.below_2_00_count??0)+' · séries max 3 min (<1,99x / <2,00x) : '+String(loss180.max_streak_below_1_99??0)+' / '+String(loss180.max_streak_below_2_00??0));
+      const lossSimilarity=p.live_loss_feedback_similarity||r.prediction_context?.live_loss_feedback_similarity||{};
+      const lossSimilarityText=(Number(lossSimilarity.similar_count||0)>=5&&lossSimilarity.target_hit_rate!==null&&lossSimilarity.target_hit_rate!==undefined)?(String(lossSimilarity.similar_count)+' contextes V2 proches · atteinte cible '+(Number(lossSimilarity.target_hit_rate)*100).toFixed(1)+'%'):(String(lossSimilarity.similar_count||0)+' contexte(s) V2 proche(s) · preuve insuffisante');
+      const assurance=pick(p,['assurance'],pick(r,['assurance'],'Non estimable'));
       const threshold=pick(p,['operational_threshold','seuil_operationnel'],pick(r,['operational_threshold'],r.prediction_context?.operational_threshold??'—'));
-      const reliability=pick(p,['reliability','fiabilite'],pick(r,['fiabilite','reliability'],'—'));
+      const thresholdProvisional=Boolean(p.operational_threshold_provisional??r.prediction_context?.operational_threshold_provisional??false);
+      const thresholdBasis=(p.operational_threshold_basis??r.prediction_context?.operational_threshold_basis)==='min_target_and_assurance_p20'?'minimum entre cible et Assurance P20':'cible candidate (P20 indisponible)';
+      const reliability=pick(p,['reliability','fiabilite'],pick(r,['fiabilite','reliability'],'Non estimable'));
       const relevance=pick(p,['pertinence','relevance'],pick(r,['pertinence','relevance'],'—'));
       const windowStart=pick(p,['window_start','fenetre_debut','fenêtre_debut'],'');
       const windowEnd=pick(p,['window_end','fenetre_fin','fenêtre_fin'],'');
@@ -223,7 +264,7 @@
       const multiplier=value=>{if(value==='—'||value===null||value===undefined)return '—';if(!Number.isFinite(Number(value)))return String(value);return String(value).toLowerCase().includes('x')?String(value):String(value)+'x';};
       const percentage=value=>value==='—'?'—':(String(value).includes('%')?String(value):String(value)+'%');
       return {
-        target:multiplier(target), recommendationStatus, isRecommendationConfirmed, probabilityText, probabilitySource, dataQuality, regimeStatus, assurance:multiplier(assurance), threshold:multiplier(threshold),
+        target:multiplier(target), targetLabel, targetRange, recommendationStatus, isRecommendationConfirmed, provisionalWindowMetrics, thresholdProvisional, thresholdBasis, probabilityText, probabilitySource, dataQuality, regimeStatus, assurance:multiplier(assurance), threshold:multiplier(threshold),
         reliability:multiplier(reliability), relevance:percentage(relevance),
         window:pick(p,['window','analysis_window','fenetre','fenêtre'],data.window??'—'),
         calculationCount:pick(p,['calculation_count'],data.calculation_count??'—'),
@@ -234,7 +275,8 @@
         consensus:pick(p,['model_consensus'],r.prediction_context?.model_consensus??null),
         ultraEventSamples:pick(p,['ultra_event_samples'],r.prediction_context?.ultra_event_samples??0),
         ultraEventRelevance:pick(p,['ultra_event_relevance'],r.prediction_context?.ultra_event_relevance??0),
-        conservative:p.recommended?.conservative??'—', ambitious:p.recommended?.ambitieuse??'—',
+        assuranceReference:p.recommended?.assurance_p20??p.recommended?.conservative??'—', reliabilityReference:p.recommended?.fiabilite_mediane??p.recommended?.ambitieuse??'—',
+        lossRisk, lossDetail, lossSimilarityText,
         timing:timingParts.join(' · ')||pick(p,['timing','timing_text','moment','timing_recommande','recommendation'],pick(r,['timing','moment','timing_recommande'],'—'))
       };
     }
@@ -259,15 +301,16 @@
       const mode=modeLabels[data.mode]||data.mode||'Analyse';
       return '<div class="panel">'+
         '<div class="prediction-intro"><strong>'+esc(mode)+'</strong><p>Fenêtre sélectionnée : '+esc(fields.window)+' / 20 tours · valeurs de calcul : '+esc(fields.calculationCount)+'</p><p class="evidence-note">'+esc(fields.evidence)+' · '+(fields.calibrationStatus==='empirical_context_matched'?'repères empiriques disponibles':'Assurance/Fiabilité non calibrées : 20 retours comparables requis')+' · '+esc(fields.calibrationSamples)+' retours traçables · accord interne '+(fields.consensus===null?'—':esc((Number(fields.consensus)*100).toFixed(1)+'%'))+(data.mode==='ultra'?' · événements similaires '+esc(fields.ultraEventSamples)+' ('+esc(fields.ultraEventRelevance)+'%)':'')+'</p></div>'+ 
-        '<div class="metric-grid"><div class="metric target"><span>'+(fields.isRecommendationConfirmed?'Cible estimée':'Décision')+'</span><b data-testid="text-prediction-target">'+esc(fields.target)+'</b></div>'+
+        '<div class="metric-grid"><div class="metric target"><span>'+esc(fields.targetLabel)+'</span><b data-testid="text-prediction-target">'+esc(fields.target)+'</b><small>'+esc(fields.targetRange)+'</small></div>'+
         '<div class="metric"><span>Assurance · P20</span><b data-testid="text-prediction-assurance">'+esc(fields.assurance)+'</b></div>'+
-        '<div class="metric"><span>Seuil opérationnel</span><b data-testid="text-prediction-threshold">'+esc(fields.threshold)+'</b></div>'+
+        '<div class="metric"><span>Seuil opérationnel'+(fields.thresholdProvisional?' · provisoire':'')+'</span><b data-testid="text-prediction-threshold">'+esc(fields.threshold)+'</b><small>'+esc(fields.thresholdBasis)+'</small></div>'+
         '<div class="metric"><span>Fiabilité · médiane</span><b data-testid="text-prediction-reliability">'+esc(fields.reliability)+'</b></div>'+
-        '<div class="metric"><span>Pertinence contextuelle</span><b data-testid="text-prediction-relevance">'+esc(fields.relevance)+'</b></div>'+
-        '<div class="metric"><span>Timing optimal</span><b data-testid="text-prediction-timing">'+esc(fields.timing)+'</b></div></div>'+ 
+        '<div class="metric"><span>Pertinence contextuelle</span><b data-testid="text-prediction-relevance">'+esc(fields.relevance)+'</b><small>Assurance et Fiabilité décrivent des maxima historiques comparables, pas des cibles; elles peuvent dépasser la plage du mode.</small></div>'+
+        '<div class="metric"><span>Timing optimal</span><b data-testid="text-prediction-timing">'+esc(fields.timing)+'</b></div>'+
+        '<div class="metric"><span>Vigilance séries basses · indice non probabiliste</span><b data-testid="text-live-loss-risk">'+esc(fields.lossRisk)+'</b><small>'+esc(fields.lossDetail)+'</small><small>'+esc(fields.lossSimilarityText)+'</small></div></div>'+ 
         '<div class="rounds-used"><div class="panel-top"><span class="panel-title">Probabilités empiriques de seuil</span><span class="overline">Source : '+esc(fields.probabilitySource)+' · non calibrées avant validation chronologique</span></div><div class="metric-grid">'+fields.probabilityText.map(item=>'<div class="metric"><span>Atteindre '+item.threshold+'x</span><b>'+((item.probability===undefined||item.probability===null)?'Non estimable':(Number(item.probability*100).toFixed(1)+'%'))+'</b><small>n='+esc(item.samples)+(item.interval?' · IC95 '+Number(item.interval[0]*100).toFixed(1)+'–'+Number(item.interval[1]*100).toFixed(1)+'%':'')+(item.confidence?' · confiance '+esc(item.confidence):'')+'</small></div>').join('')+'</div></div>'+
-        (fields.isRecommendationConfirmed?'':'<p class="result-copy">⚠️ Signal non confirmé : '+esc(fields.recommendationMessage)+'. La cible expérimentale n’est pas présentée comme une recommandation.</p>')+
-        (fields.isRecommendationConfirmed?'<p class="result-copy">Repères : conservatrice '+esc(fields.conservative)+'x · ambitieuse '+esc(fields.ambitious)+'x</p>':'')+
+        (fields.isRecommendationConfirmed?'':'<p class="result-copy">⚠️ Cible expérimentale : '+esc(fields.recommendationMessage)+'. Elle est affichée pour information, mais n’est pas une recommandation validée.</p>')+
+        (fields.isRecommendationConfirmed?'<p class="result-copy">Repères empiriques : Assurance P20 '+esc(fields.assuranceReference)+'x · Fiabilité médiane '+esc(fields.reliabilityReference)+'x</p>':'')+
         (latestPrediction&&latestPrediction.prediction_id?'<div class="feedback-title">Votre retour affine la mémoire de ce mode</div><div class="feedback-grid">'+
           '<button class="btn gold" type="button" onclick="sendFeedback(\'gain\')" data-testid="button-feedback-gain">Gain</button>'+
           '<button class="btn" type="button" onclick="sendFeedback(\'perte\')" data-testid="button-feedback-perte">Perte</button>'+
@@ -358,6 +401,7 @@
           '<div class="stat-card"><span class="value" data-testid="stat-total-losses">'+esc(t.pertes??0)+'</span><small>Pertes au seuil opérationnel</small></div>'+
           '<div class="stat-card"><span class="value" data-testid="stat-feedback-count">'+esc(d.feedbacks_totaux??0)+'</span><small>Feedbacks V2 traçables</small></div>'+
           '<div class="stat-card"><span class="value" data-testid="stat-unverified-history">'+esc(d.unverified_history?.retours??0)+'</span><small>Historique non vérifiable</small></div></div>'+
+          '<div class="panel"><div class="panel-top"><span class="panel-title">Surveillance live des petites cotes</span><span class="overline">'+(d.live_loss_tracker?.enabled?'Toutes les 30 s':'En attente de configuration')+'</span></div><div class="stats-overview"><div class="stat-card"><span class="value" data-testid="stat-live-rounds">'+esc(d.live_loss_tracker?.total_observed_rounds??0)+'</span><small>Tours archivés</small></div><div class="stat-card"><span class="value" data-testid="stat-live-loss-199">'+esc(d.live_loss_tracker?.below_1_99_total??0)+'</span><small>Strictement &lt; 1,99x</small></div><div class="stat-card"><span class="value" data-testid="stat-live-loss-200">'+esc(d.live_loss_tracker?.below_2_00_total??0)+'</span><small>Strictement &lt; 2,00x</small></div><div class="stat-card"><span class="value" data-testid="stat-live-polls">'+esc(d.live_loss_tracker?.poll_count??0)+'</span><small>Cycles de collecte</small></div></div><p class="mode-note">Les deux seuils sont comptabilisés séparément. L’indice de vigilance n’est pas une probabilité et ne prédit pas le prochain tour.</p>'+(d.live_loss_tracker?.coverage_warning?'<p class="notice">Couverture à vérifier : '+esc(d.live_loss_tracker.coverage_warning)+'</p>':'')+(d.live_loss_tracker?.last_error?'<p class="notice error">Dernière erreur du collecteur : '+esc(d.live_loss_tracker.last_error)+'</p>':'')+'</div>'+
           '<p class="mode-note">Les prédictions sans contexte complet ou avec moins de cinq valeurs ordinaires restent dans l’historique, mais ne servent pas à mesurer les performances du moteur V2.</p>'+
           '<div class="panel"><div class="panel-top"><span class="panel-title">Performance par mode</span><span class="overline">Retours V2 traçables</span></div><div id="modeStats"></div></div>';
         const byMode=d.by_mode||{};
@@ -388,7 +432,8 @@
           const outcomeValue=r.outcome||'pending';
           const target=r.target??r.cible??'—';
           const status=r.prediction_context?.recommendation_status||'';
-          const targetText=status==='eligible_baseline_beaten'?(String(target).toUpperCase().includes('X')?target:target+'X'):'Expérimentale · non recommandée';
+          const targetValue=String(target).toUpperCase().includes('X')?target:target+'X';
+          const targetText=status==='eligible_baseline_beaten'?targetValue:targetValue+' · expérimentale';
           return '<tr data-testid="row-history-'+esc(r.prediction_id||index)+'"><td>'+esc(r.timestamp||'—')+'</td><td>'+esc(modeLabels[r.mode]||r.mode||'—')+'</td><td>'+esc(targetText)+'</td><td><span class="outcome-tag '+esc(outcomeValue)+'">'+esc(outcomeLabels[outcomeValue]||outcomeValue)+'</span></td><td>'+esc(actualMaximum(r))+'</td><td>'+esc(r.max_cote_time||'—')+'</td></tr>';
         }).join('')+'</tbody></table></div></div>';
     }
